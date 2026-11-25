@@ -66,6 +66,7 @@ esp-hal-smartled = "0.18"
 smart-leds-trait = "0.3.2"
 embassy-sync = { version = "0.8.0", features = ["log"] }
 libm = "0.2"
+picoserve = { version = "0.21.0", features = ["embassy", "log"] }
 edge-mdns = { version = "0.8.0", features = ["log"] }
 edge-nal = "0.7.0"
 edge-nal-embassy = { version = "0.9.0", default-features = false, features = ["multicast", "proto-ipv4", "udp"] }
