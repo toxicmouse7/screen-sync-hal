@@ -23,13 +23,14 @@ use static_cell::{ConstStaticCell, StaticCell};
 extern crate alloc;
 
 mod led_task;
+mod mdns;
 mod rgb_server;
 
 // This creates a default app-descriptor required by the esp-idf bootloader.
 // For more information see: <https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/app_image_format.html#application-description>
 esp_bootloader_esp_idf::esp_app_desc!();
 
-static RESOURCES: StaticCell<StackResources<3>> = StaticCell::new();
+static RESOURCES: StaticCell<StackResources<4>> = StaticCell::new();
 static LED_CORE_STACK: ConstStaticCell<Stack<{ 32 * 1024 }>> = ConstStaticCell::new(Stack::new());
 static LED_EXECUTOR: StaticCell<Executor> = StaticCell::new();
 const LED_COUNT: usize = 124;
@@ -118,6 +119,7 @@ async fn main(spawner: Spawner) {
         },
     );
     spawner.spawn(rgb_server::run(stack).unwrap());
+    spawner.spawn(mdns::run(stack).unwrap());
 }
 
 #[embassy_executor::task]
