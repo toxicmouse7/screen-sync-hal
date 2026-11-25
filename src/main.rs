@@ -66,9 +66,9 @@ async fn main(spawner: Spawner) {
 
     let wifi_config = esp_radio::wifi::Config::Station(
         StationConfig::default()
-            .with_ssid("YOUR_WIFI_SSID".try_into().unwrap())
+            .with_ssid(env!("SSID").try_into().unwrap())
             .with_authentication(esp_radio::wifi::AuthenticationMethodConfig::Wpa2Personal(
-                "YOUR_WIFI_PASSWORD".try_into().unwrap(),
+                env!("PASSWORD").try_into().unwrap(),
             )),
     );
 
