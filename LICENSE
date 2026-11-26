@@ -1,0 +1,12 @@
+Screen Sync HAL
+Copyright (C) 2026 Aleksej Gladkov
+
+The Screen Sync HAL code owned by Aleksej Gladkov is licensed under the
+GNU Lesser General Public License, version 3 only (LGPL-3.0-only).
+
+See COPYING.LESSER and COPYING for the full license terms.
+
+This project contains portions generated from esp-generate 2.0.0
+(https://github.com/esp-rs/esp-generate). Those portions are used under
+the MIT license. See LICENSE-MIT for the esp-rs copyright and terms.
+Other third-party material is subject to its own license terms.
